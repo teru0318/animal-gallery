@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AIを使った制作実績をご紹介するポートフォリオサイトです。機械学習・Webアプリ・デザイン自動化の実績をご覧ください。" />
+  <title>Portfolio — AI Developer</title>
+
+  <!-- Google Fonts: Noto Serif JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="nav" id="nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">Portfolio</a>
+        <nav aria-label="グローバルナビゲーション">
+          <ul class="nav__links">
+            <li><a href="#about" class="nav__link">About</a></li>
+            <li><a href="#works" class="nav__link">Works</a></li>
+            <li><a href="#contact" class="nav__link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero" aria-label="ヒーローセクション">
+    <div class="hero__bg" role="img" aria-label="ヒーロー背景画像"></div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <span class="badge hero__badge">AI Developer Portfolio</span>
+      <h1 class="hero__title">AIを使った制作実績</h1>
+      <p class="hero__subtitle">
+        機械学習・Webアプリ・デザイン自動化の実績をご紹介します
+      </p>
+      <a href="#works" class="btn btn--primary hero__cta">実績を見る</a>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">SCROLL</div>
+  </section>
+
+
+  <!-- ============================================================
+       WORKS SECTION
+       ============================================================ -->
+  <section class="works" id="works" aria-labelledby="works-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-divider" aria-hidden="true"></div>
+        <h2 id="works-heading">制作実績</h2>
+        <p>These are selected works using AI technologies — machine learning, web apps, and design automation.</p>
+      </div>
+
+      <div class="card-grid">
+
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/1f68f84f4430594c7745d7b488d4ac45.jpg"
+              alt="AI Project 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 1</h3>
+            <div class="card__badge"><span class="badge">機械学習</span></div>
+            <p class="card__desc">機械学習モデルを活用した画像分類システムの開発。精度95%以上を達成しました。</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/2142cf6a1a7c6efe74f1bad8f2017e8c.jpg"
+              alt="AI Project 2"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 2</h3>
+            <div class="card__badge"><span class="badge">Webアプリ</span></div>
+            <p class="card__desc">AIチャットボットを組み込んだWebアプリケーションの設計・実装・デプロイまで担当。</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/22efc936086299d84688ae287d35dd49.jpg"
+              alt="AI Project 3"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 3</h3>
+            <div class="card__badge"><span class="badge">デザイン</span></div>
+            <p class="card__desc">生成AIを活用したデザイン自動化ツールの開発。制作時間を従来比60%削減。</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/326df7bc4821eade53eb714917490956.jpg"
+              alt="AI Project 4"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 4</h3>
+            <div class="card__badge"><span class="badge">機械学習</span></div>
+            <p class="card__desc">自然言語処理（NLP）を使ったテキスト感情分析システムの構築と本番運用。</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/3bda9ac1fe80abcd4de74f0b0efacfd7.jpg"
+              alt="AI Project 5"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 5</h3>
+            <div class="card__badge"><span class="badge">Webアプリ</span></div>
+            <p class="card__desc">リアルタイム物体検出APIを組み込んだダッシュボードWebアプリの開発。</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/4c84a5b57b2f694cc4ec2401b84dc1c2.jpg"
+              alt="AI Project 6"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 6</h3>
+            <div class="card__badge"><span class="badge">デザイン</span></div>
+            <p class="card__desc">ブランドガイドラインに沿ったバナー素材をAIで一括生成するワークフローの構築。</p>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/8079708e544ef95ddd7503f7a78bdf9f.jpg"
+              alt="AI Project 7"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 7</h3>
+            <div class="card__badge"><span class="badge">機械学習</span></div>
+            <p class="card__desc">ECサイト向けレコメンドエンジンの設計・開発。コンバージョン率20%向上に貢献。</p>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/a8e1b3059545b360ebceabb330fb1c4e.jpg"
+              alt="AI Project 8"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 8</h3>
+            <div class="card__badge"><span class="badge">Webアプリ</span></div>
+            <p class="card__desc">音声認識AIを使った議事録自動生成サービスのバックエンド開発と精度チューニング。</p>
+          </div>
+        </article>
+
+        <!-- Card 9 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/af8932d90afd146c826bd8ff4ba8bde4.jpg"
+              alt="AI Project 9"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 9</h3>
+            <div class="card__badge"><span class="badge">デザイン</span></div>
+            <p class="card__desc">Stable Diffusionを活用したビジュアルコンテンツ生成パイプラインの開発と運用。</p>
+          </div>
+        </article>
+
+        <!-- Card 10 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/b8c2fac280f05a180eae047e934d32c2.jpg"
+              alt="AI Project 10"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 10</h3>
+            <div class="card__badge"><span class="badge">機械学習</span></div>
+            <p class="card__desc">異常検知モデルによる製造ラインの品質管理システム。不良品検出率98%を実現。</p>
+          </div>
+        </article>
+
+        <!-- Card 11 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/e2a09e4307127005fa62df77d8f63037.jpg"
+              alt="AI Project 11"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 11</h3>
+            <div class="card__badge"><span class="badge">Webアプリ</span></div>
+            <p class="card__desc">LLMを活用したコンテンツ管理プラットフォームのフルスタック開発と保守。</p>
+          </div>
+        </article>
+
+        <!-- Card 12 -->
+        <article class="card">
+          <div class="card__image-wrap">
+            <img
+              src="images/portfolio/f40e1d54b43e56e9506c179ea8bc5142.jpg"
+              alt="AI Project 12"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">AI Project 12</h3>
+            <div class="card__badge"><span class="badge">デザイン</span></div>
+            <p class="card__desc">AIによるパーソナライズドUIデザイン生成システムの研究開発とプロトタイプ制作。</p>
+          </div>
+        </article>
+
+      </div><!-- /.card-grid -->
+    </div><!-- /.container -->
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       ============================================================ -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about__layout">
+
+        <!-- Text Column -->
+        <div class="about__text">
+          <div class="section-divider" aria-hidden="true"></div>
+          <h2 id="about-heading">About</h2>
+          <p>
+            機械学習・生成AI・Webアプリ開発を専門とするAIデベロッパーです。
+            データサイエンスからフロントエンド実装まで一貫して担当できるフルスタックな経験を持ちます。
+          </p>
+          <p>
+            クライアントのビジネス課題を技術で解決することをミッションに、
+            画像認識・自然言語処理・生成AIなど最新技術を活用したプロダクトを多数リリースしてきました。
+          </p>
+          <p>
+            美しいデザインと堅牢なエンジニアリングを融合させた、
+            ユーザー体験の高いサービスづくりを大切にしています。
+          </p>
+          <div class="about__skills">
+            <span class="badge">Python</span>
+            <span class="badge">Machine Learning</span>
+            <span class="badge">React</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">Stable Diffusion</span>
+            <span class="badge">LLM / RAG</span>
+            <span class="badge">AWS</span>
+            <span class="badge">UI Design</span>
+          </div>
+        </div>
+
+        <!-- Decorative Column -->
+        <div class="about__decorative" aria-hidden="true">
+          <div class="about__deco-box">
+            <div class="about__deco-stat">
+              <span class="stat-num">12+</span>
+              <span class="stat-label">PROJECTS</span>
+            </div>
+            <div class="about__deco-divider"></div>
+            <div class="about__deco-stat">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">YEARS EXP</span>
+            </div>
+            <div class="about__deco-divider"></div>
+            <div class="about__deco-stat">
+              <span class="stat-num">98%</span>
+              <span class="stat-label">SATISFACTION</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+       ============================================================ -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-divider" aria-hidden="true"></div>
+        <h2 id="contact-heading">Contact</h2>
+      </div>
+      <div class="contact__inner">
+        <p class="contact__text">
+          お仕事のご依頼・ご相談はお気軽にご連絡ください。<br />
+          新規プロジェクト・フリーランス案件・技術顧問など、幅広くご対応しております。
+        </p>
+        <a href="mailto:hello@portfolio.example.com" class="btn btn--primary">
+          メールで問い合わせる
+        </a>
+        <br />
+        <a href="mailto:hello@portfolio.example.com" class="contact__email">
+          hello@portfolio.example.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__logo">Portfolio</p>
+      <p class="footer__copy">&copy; 2026 AI Developer Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script>
+    // Sticky nav scroll shadow
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+      var onScroll = function () {
+        if (window.scrollY > 8) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Smooth scroll for anchor links (fallback for older browsers)
+    (function () {
+      var links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
