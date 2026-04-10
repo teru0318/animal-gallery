@@ -22,6 +22,13 @@ PROJECT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 HTML="$PROJECT_DIR/index.html"
 CSS="$PROJECT_DIR/style.css"
 
+# Determine which file is being edited so we can skip irrelevant checks
+case "$FILE" in
+  */index.html) CHECK_HTML=true; CHECK_CSS=false ;;
+  */style.css)  CHECK_HTML=false; CHECK_CSS=true ;;
+  *)            CHECK_HTML=true; CHECK_CSS=true ;;
+esac
+
 ERRORS=()
 
 # fgrep wrapper: -F = 固定文字列マッチ（--で始まるパターンをオプション誤認しない）
@@ -32,7 +39,7 @@ rcheck() { grep -qE -- "$1" "$2"; }
 # --------------------------------------------------
 # HTML チェック
 # --------------------------------------------------
-if [ -f "$HTML" ]; then
+if $CHECK_HTML && [ -f "$HTML" ]; then
   fcheck "Noto+Serif+JP"             "$HTML" || ERRORS+=("✗ [HTML] Noto+Serif+JP読み込み")
   fcheck 'aria-live="polite"'        "$HTML" || ERRORS+=("✗ [HTML] aria-live=polite（グリッド）")
   fcheck 'role="dialog"'             "$HTML" || ERRORS+=("✗ [HTML] モーダル role=dialog")
@@ -54,7 +61,7 @@ fi
 # --------------------------------------------------
 # CSS チェック
 # --------------------------------------------------
-if [ -f "$CSS" ]; then
+if $CHECK_CSS && [ -f "$CSS" ]; then
   fcheck "--color-primary: #e8a4b8"           "$CSS" || ERRORS+=("✗ [CSS] --color-primary: #e8a4b8")
   fcheck "'Noto Serif JP'"                    "$CSS" || ERRORS+=("✗ [CSS] Noto Serif JP フォント")
   fcheck "translateY(-4px)"                   "$CSS" || ERRORS+=("✗ [CSS] カードhover translateY(-4px)")
@@ -87,5 +94,6 @@ for err in "${ERRORS[@]}"; do
 done
 REASON+="詳細は /review コマンドを実行してください。"
 
-python3 -c "import json,sys; print(json.dumps({'decision':'block','reason':sys.argv[1]}))" "$REASON"
+REASON_ESC=$(printf '%s' "$REASON" | sed 's/\\/\\\\/g; s/"/\\"/g')
+printf '{"decision":"block","reason":"%s"}\n' "$REASON_ESC"
 exit 2

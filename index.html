@@ -246,18 +246,20 @@
     // --------------------------------------------------
     // Render cards
     // --------------------------------------------------
+    var grid = document.getElementById('card-grid'); // cached once
+
     function renderCards(filter) {
-      var grid = document.getElementById('card-grid');
       var list = filter === 'all'
         ? animals
         : animals.filter(function (a) { return a.category === filter; });
 
       grid.innerHTML = '';
 
+      // NOTE: innerHTML interpolates hardcoded animal data.
+      // If source ever changes to user-supplied input, switch img/name to textContent.
       list.forEach(function (animal, i) {
         var article = document.createElement('article');
         article.className = 'card card--animate';
-        article.setAttribute('data-category', animal.category);
         article.setAttribute('tabindex', '0');
         article.setAttribute('role', 'button');
         article.setAttribute('aria-label', animal.name + 'のイラストを拡大表示');
@@ -307,12 +309,13 @@
     // --------------------------------------------------
     // Modal
     // --------------------------------------------------
-    var modal      = document.getElementById('modal');
-    var modalImg   = document.getElementById('modal-img');
-    var modalTitle = document.getElementById('modal-title');
-    var modalDesc  = document.getElementById('modal-desc');
-    var modalBadge = document.getElementById('modal-badge');
-    var modalClose = document.getElementById('modal-close');
+    var modal        = document.getElementById('modal');
+    var modalOverlay = document.getElementById('modal-overlay'); // cached with other refs
+    var modalImg     = document.getElementById('modal-img');
+    var modalTitle   = document.getElementById('modal-title');
+    var modalDesc    = document.getElementById('modal-desc');
+    var modalBadge   = document.getElementById('modal-badge');
+    var modalClose   = document.getElementById('modal-close');
     var lastFocused;
 
     function openModal(animal) {
@@ -324,7 +327,8 @@
       modalBadge.textContent = animal.categoryLabel;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
-      setTimeout(function () { modalClose.focus(); }, 50);
+      // rAF ensures the element is rendered before receiving focus
+      requestAnimationFrame(function () { modalClose.focus(); });
     }
 
     function closeModal() {
@@ -334,7 +338,7 @@
     }
 
     modalClose.addEventListener('click', closeModal);
-    document.getElementById('modal-overlay').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
